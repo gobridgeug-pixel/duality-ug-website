@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Duality UG builds websites, web applications, POS & business management systems, mobile integrations, and graphic design in Kampala, Uganda.">
+  <meta name="theme-color" content="#fafafa">
+  <meta property="og:title" content="Duality UG — Websites, Business Systems & Graphic Design">
+  <meta property="og:description" content="Custom web engineering, POS software, and standout graphic design for growing businesses in Uganda.">
+  <meta property="og:image" content="assets/logo/duality-icon-512.png">
+  <title>Duality UG — Design &amp; Tech Solutions</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/duality-icon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo/duality-icon-512.png">
+  <link rel="apple-touch-icon" href="assets/logo/duality-icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==================== THEME TOKENS ==================== */
+    :root {
+      --bg: #fafafa;
+      --bg-subtle: #f4f4f5;
+      --surface: #ffffff;
+      --surface-2: #f4f4f5;
+      --text: #09090b;
+      --text-2: #27272a;
+      --muted: #52525b;
+      --border: rgba(9, 9, 11, 0.09);
+      --border-strong: rgba(9, 9, 11, 0.16);
+      --accent: #07866f;
+      --accent-hover: #056b58;
+      --accent-soft: rgba(7, 134, 111, 0.09);
+      --accent-glow: rgba(7, 134, 111, 0.16);
+      --grid-line: rgba(9, 9, 11, 0.045);
+      --shadow-sm: 0 2px 10px rgba(9, 9, 11, 0.04);
+      --shadow-md: 0 12px 32px rgba(9, 9, 11, 0.07);
+      --shadow-lg: 0 24px 60px rgba(9, 9, 11, 0.1);
+      --nav-bg: rgba(250, 250, 250, 0.82);
+      --max: 1180px;
+      --radius: 20px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --bg-subtle: #0f0f12;
+      --surface: #121216;
+      --surface-2: #18181d;
+      --text: #fafafa;
+      --text-2: #e4e4e7;
+      --muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-glow: rgba(16, 185, 129, 0.18);
+      --grid-line: rgba(255, 255, 255, 0.04);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.6);
+      --nav-bg: rgba(9, 9, 11, 0.8);
+    }
+
+    /* ==================== BASE ==================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea, select { font: inherit; }
+
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    h1, h2, h3, .brand-title {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin: 0;
+    }
+    h1 { font-size: clamp(2.35rem, 5.4vw, 4.35rem); font-weight: 800; }
+    h2 { font-size: clamp(1.8rem, 3.6vw, 2.85rem); font-weight: 800; }
+    h3 { font-size: 1.15rem; font-weight: 700; }
+
+    /* Architectural Background Grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    /* ==================== HEADER ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    /* White background behind logo so it always stands out cleanly */
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(9, 9, 11, 0.08);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      transform: rotate(var(--logo-rot, 0deg));
+      transition: box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .brand:hover .logo-badge {
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-title { display: block; font-size: 1.02rem; font-weight: 800; color: var(--text); }
+    .brand-sub {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .navlinks a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s, background-color 0.2s, transform 0.15s;
+    }
+    .navlinks a:hover { color: var(--text); }
+    .navlinks a.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .navlinks a:active { transform: scale(0.96); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Theme Toggle Button */
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease), border-color 0.2s, background-color 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--accent); transform: rotate(18deg); }
+    .theme-btn:active { transform: scale(0.92); }
+    .theme-btn .icon-sun { display: none; }
+    .theme-btn .icon-moon { display: block; }
+    [data-theme="dark"] .theme-btn .icon-sun { display: block; }
+    [data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* ==================== BUTTONS & SHIMMER ==================== */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), background-color 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+    .btn:active { transform: scale(0.96) !important; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      animation: btnYearn 3.4s ease-in-out infinite;
+    }
+    [data-theme="dark"] .btn-primary { color: #052016; font-weight: 700; }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px var(--accent-glow);
+    }
+    @keyframes btnYearn {
+      0%, 100% { box-shadow: 0 6px 20px var(--accent-glow); transform: translateY(0); }
+      50% { box-shadow: 0 10px 30px var(--accent-glow), 0 0 0 4px var(--accent-soft); transform: translateY(-1.5px); }
+    }
+    /* Automatic + Hover Diagonal Shimmer Sweep (works on mobile & desktop) */
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-130%) skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      animation: autoShimmer 3.8s var(--ease) infinite;
+      pointer-events: none;
+    }
+    .btn-shimmer:hover::after {
+      animation: none;
+      transform: translateX(130%) skewX(-20deg);
+      transition: transform 0.6s var(--ease);
+    }
+    @keyframes autoShimmer {
+      0%, 58% { transform: translateX(-130%) skewX(-20deg); }
+      100% { transform: translateX(140%) skewX(-20deg); }
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-sm { min-height: 38px; padding: 8px 14px; font-size: 0.83rem; border-radius: 10px; }
+
+    /* ==================== HERO ==================== */
+    .hero { padding: 72px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-2);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px var(--accent-soft); }
+      50% { box-shadow: 0 0 0 7px transparent; }
+    }
+
+    .hero h1 { max-width: 14ch; margin-bottom: 18px; }
+    .hero h1 .accent-word { color: var(--accent); }
+    .hero-copy {
+      font-size: clamp(1rem, 1.45vw, 1.12rem);
+      color: var(--muted);
+      max-width: 54ch;
+      margin: 0;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0; }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .pillar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .pillar-chip svg { color: var(--accent); flex-shrink: 0; }
+
+    /* Hero Interactive Showcase Panel */
+    .hero-panel {
+      position: relative;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .hero-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(9, 9, 11, 0.08);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .hero-logo-lockup img { height: 38px; width: auto; }
+    .panel-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .bento-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .mini-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: transform 0.3s var(--ease), border-color 0.25s;
+    }
+    .mini-box:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .mini-box .spin-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      margin-bottom: 12px;
+      transition: transform 0.55s var(--ease), background-color 0.25s, color 0.25s;
+    }
+    .mini-box:hover .spin-icon,
+    .mini-box.is-spun .spin-icon {
+      transform: rotate(360deg);
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .mini-box:hover .spin-icon,
+    [data-theme="dark"] .mini-box.is-spun .spin-icon { color: #052016; }
+    .mini-box strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .mini-box span { font-size: 0.78rem; color: var(--muted); display: block; line-height: 1.4; }
+
+    .hero-live-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .hero-live-bar:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .hero-live-bar strong { font-size: 0.85rem; display: block; }
+    .hero-live-bar span { font-size: 0.76rem; color: var(--muted); }
+
+    /* ==================== SECTION HEADS ==================== */
+    .section { padding: 88px 0; }
+    .section-band {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-head { max-width: 640px; margin-bottom: 38px; }
+    .section-head p { color: var(--muted); font-size: 1rem; margin: 12px 0 0; }
+
+    /* ==================== SERVICES (SPINNING BOXES + SPOTLIGHT) ==================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 60%);
+      transition: opacity 0.3s;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .service-card:active { transform: scale(0.985); }
+
+    .service-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .spin-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      transition: transform 0.6s var(--ease), background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .service-card:hover .spin-box,
+    .service-card.is-spun .spin-box {
+      transform: rotate(90deg);
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .service-card:hover .spin-box,
+    [data-theme="dark"] .service-card.is-spun .spin-box { color: #052016; }
+    .service-card:hover .spin-box svg,
+    .service-card.is-spun .spin-box svg { transform: rotate(-90deg); transition: transform 0.6s var(--ease); }
+
+    .service-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .service-card p { color: var(--muted); font-size: 0.91rem; margin: 10px 0 18px; flex: 1; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag-row span {
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ==================== PORTFOLIO BY CATEGORY ==================== */
+    .work-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .work-bar .section-head { margin-bottom: 0; }
+    .filter-pills {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+    .filter-btn {
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .filter-btn.active { color: #052016; }
+    .filter-btn:active { transform: scale(0.95); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .work-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .work-card.span-2 {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+    .work-card.is-hidden { display: none; }
+
+    .work-media {
+      position: relative;
+      background: var(--surface-2);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .work-card.span-2 .work-media { aspect-ratio: auto; min-height: 320px; }
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.55s var(--ease);
+    }
+    .work-card:hover .work-media img { transform: scale(1.03); }
+
+    /* Shimmer sweep on media hover */
+    .work-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.8s var(--ease);
+    }
+    .work-card:hover .work-media::after { transform: translateX(100%); }
+
+    /* Precision Blur Patches for Demo Screenshots (URL bar & brand wordmark only) */
+    .demo-media img {
+      object-position: top center;
+      transform: none;
+    }
+    .work-card:hover .demo-media img { transform: scale(1.02); }
+    .blur-patch {
+      position: absolute;
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      background: rgba(18, 18, 22, 0.45);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .blur-url { top: 4.5%; left: 9%; width: 25%; height: 5%; }
+    .blur-brand { top: 11.5%; left: 3.5%; width: 22%; height: 9%; }
+    .blur-email { top: 50%; left: 55%; width: 25%; height: 7%; display: none; }
+
+    /* Inline Card Slideshow & Side Click Arrows */
+    .slide-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0;
+      transform: translateX(22px) scale(1.02);
+      transition: opacity 0.6s var(--ease), transform 0.65s var(--ease);
+    }
+    .slide-img.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      z-index: 1;
+    }
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0.88;
+      transition: transform 0.2s var(--ease), background-color 0.2s, opacity 0.2s;
+    }
+    .slide-btn:hover { background: var(--accent); border-color: var(--accent); opacity: 1; transform: translateY(-50%) scale(1.08); }
+    .slide-btn:active { transform: translateY(-50%) scale(0.92); }
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
+
+    .slide-progress {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .slide-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+    }
+    .slide-progress-bar.animating {
+      animation: progressFill 2s linear forwards;
+    }
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Slow-Motion Continuous Slide Loop for AgriTech (Ettaka) */
+    .loop-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .loop-track {
+      display: flex;
+      height: 100%;
+      width: max-content;
+      animation: slowLoop 26s linear infinite;
+    }
+    .work-card:hover .loop-track { animation-play-state: paused; }
+    .loop-track img {
+      height: 100%;
+      width: 340px;
+      object-fit: cover;
+      object-position: top center;
+      flex-shrink: 0;
+      border-right: 2px solid rgba(255, 255, 255, 0.12);
+    }
+    @keyframes slowLoop {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Mobile App Design Phone Mockup Card */
+    .phone-stage {
+      position: relative;
+      background: linear-gradient(145deg, var(--surface-2), var(--bg));
+      display: grid;
+      place-items: center;
+      padding: 22px 16px 46px;
+      min-height: 360px;
+      overflow: hidden;
+    }
+    .phone-frame {
+      position: relative;
+      width: 196px;
+      border-radius: 28px;
+      padding: 16px 8px 14px;
+      background: #141418;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+      cursor: pointer;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      z-index: 4;
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 19;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #111114;
+    }
+    .phone-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.55s var(--ease), transform 0.6s var(--ease);
+    }
+    .phone-screen img.active { opacity: 1; transform: scale(1); z-index: 1; }
+
+    .media-badges {
+      position: absolute;
+      inset: auto 14px 14px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .m-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 0.73rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .m-badge.live { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.35); }
+
+    .work-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .work-cat {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .work-body p { color: var(--muted); font-size: 0.92rem; margin: 10px 0 16px; }
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Graphic Design Category Showcase */
+    .graphics-panel {
+      margin-top: 22px;
+      padding: 26px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .graphics-panel.is-hidden { display: none; }
+    .graphics-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .graphics-head p { color: var(--muted); font-size: 0.93rem; margin: 8px 0 0; max-width: 58ch; }
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .poster-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      aspect-ratio: 4 / 5;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+    }
+    .poster-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .poster-tile:active { transform: scale(0.97); }
+    .poster-tile img { width: 100%; height: 100%; object-fit: cover; }
+    .poster-label {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 12px 10px;
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.88), transparent);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    /* ==================== PROCESS ==================== */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: transform 0.25s var(--ease), border-color 0.25s;
+    }
+    .step-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      transition: transform 0.45s var(--ease);
+    }
+    .step-card:hover .step-num { transform: rotate(360deg); }
+    .step-card p { color: var(--muted); font-size: 0.88rem; margin: 8px 0 0; }
+
+    /* ==================== CONTACT ==================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 42px;
+      align-items: start;
+    }
+    .contact-points { display: grid; gap: 12px; margin-top: 26px; }
+    .c-point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.91rem;
+      font-weight: 500;
+    }
+    .c-point svg { color: var(--accent); flex-shrink: 0; }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 6px; color: var(--text-2); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field textarea { min-height: 108px; resize: vertical; }
+    .form-card .btn { width: 100%; }
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .form-actions { grid-template-columns: 1fr; }
+    }
+    .form-note { font-size: 0.78rem; color: var(--muted); margin: 10px 0 0; }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      padding: 44px 0 26px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+    }
+    .footer-copy { max-width: 340px; color: var(--muted); font-size: 0.89rem; margin: 12px 0 0; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.89rem; color: var(--muted); }
+    .footer-links a:hover { color: var(--accent); }
+    .socials { display: flex; gap: 8px; margin-top: 14px; }
+    .socials a {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-2);
+      transition: 0.2s;
+    }
+    .socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .copyright {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    /* ==================== MOBILE DRAWER ==================== */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(9, 9, 11, 0.55);
+      backdrop-filter: blur(4px);
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.22s ease;
+    }
+    .drawer.open { visibility: visible; opacity: 1; }
+    .drawer-panel {
+      position: absolute;
+      right: 0; top: 0;
+      height: 100%;
+      width: min(330px, 86vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s var(--ease);
+    }
+    .drawer.open .drawer-panel { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .drawer-close {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .drawer-links { display: grid; gap: 4px; }
+    .drawer-links a {
+      padding: 13px 8px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ==================== LIGHTBOX ==================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+    }
+    .lightbox.open { display: grid; }
+    .lb-box {
+      width: min(960px, 100%);
+      max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .lb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lb-title { font-weight: 700; font-size: 0.96rem; }
+    .lb-count { font-size: 0.82rem; color: var(--muted); margin-left: 6px; }
+    .lb-close {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .lb-stage {
+      position: relative;
+      background: #09090b;
+      display: grid;
+      place-items: center;
+      min-height: 280px;
+      max-height: 66vh;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .lb-stage img {
+      max-height: 62vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .lb-stage.is-redacted img {
+      object-position: center 45%;
+    }
+    .lb-stage .lb-redact {
+      display: none;
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 28%;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(9, 9, 11, 0.82), transparent);
+      pointer-events: none;
+    }
+    .lb-stage.is-redacted .lb-redact { display: block; }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(9, 9, 11, 0.78);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .lb-nav.prev { left: 12px; }
+    .lb-nav.next { right: 12px; }
+    .lb-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 35;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #25d366;
+      color: #052611;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+      animation: waPulse 2.8s ease-in-out infinite;
+      transition: transform 0.22s var(--ease);
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 10px 26px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.35); }
+      50% { box-shadow: 0 14px 32px rgba(37, 211, 102, 0.45), 0 0 0 8px rgba(37, 211, 102, 0); }
+    }
+    .wa-float:hover { transform: translateY(-3px) scale(1.04); }
+    .wa-float:active { transform: scale(0.94); }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 980px) {
+      .navlinks, .nav-actions .btn { display: none; }
+      .menu-btn { display: grid; }
+      .hero-grid, .contact-grid, .work-card.span-2 { grid-template-columns: 1fr; }
+      .work-card.span-2 .work-media { min-height: 240px; aspect-ratio: 16 / 10; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      .nav { height: 68px; }
+      .hero { padding: 44px 0 42px; }
+      .hero-grid { gap: 28px; }
+      .section { padding: 62px 0; }
+      .services-grid, .work-grid, .process-grid { grid-template-columns: 1fr; }
+      .bento-mini-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .filter-pills { width: 100%; overflow-x: auto; }
+      .filter-btn { white-space: nowrap; flex: 1; }
+      .wa-float { right: 14px; bottom: 14px; width: 50px; height: 50px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Duality UG Home">
+        <span class="logo-badge">
+          <img src="assets/logo/duality-icon.svg" alt="Duality UG logo" width="34" height="34">
+        </span>
+        <span>
+          <span class="brand-title">DUALITY UG</span>
+          <span class="brand-sub">Design &amp; Tech Solutions</span>
+        </span>
+      </a>
+
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#home" class="active">Overview</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark and light mode" title="Switch theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm btn-shimmer wa-link" href="#">Start a Project ↗</a>
+        <button class="menu-btn" id="menuOpen" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div class="brand">
+          <span class="logo-badge"><img src="assets/logo/duality-icon.svg" alt="" width="32" height="32"></span>
+          <span><span class="brand-title">DUALITY UG</span><span class="brand-sub">Design &amp; Tech</span></span>
+        </div>
+        <button class="drawer-close" id="menuClose" type="button" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer-links">
+        <a href="#home">Overview</a>
+        <a href="#services">Services</a>
+        <a href="#work">Selected Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary btn-shimmer wa-link" style="margin-top:20px;width:100%" href="#">Message on WhatsApp ↗</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="pill-tag"><span class="status-dot"></span> Kampala, Uganda · Design &amp; Software Studio</div>
+          <h1>Websites, <span class="accent-word">Business Systems</span> &amp; Graphic Design.</h1>
+          <p class="hero-copy">
+            Duality UG builds fast web platforms, POS &amp; management systems, mobile integrations, and commercial graphic design for businesses ready to operate and sell professionally.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-shimmer wa-link" href="#">Start a Project ↗</a>
+            <a class="btn btn-outline" href="#work">View Work by Category ↓</a>
+          </div>
+          <div class="hero-pillars">
+            <span class="pillar-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>
+              Web &amp; E-Commerce
+            </span>
+            <span class="pillar-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              POS &amp; Operations
+            </span>
+            <span class="pillar-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              Graphic Design
+            </span>
+            <span class="pillar-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2"/></svg>
+              Mobile &amp; APIs
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Duality UG capabilities">
+          <div class="hero-panel-top">
+            <div class="hero-logo-lockup">
+              <img src="assets/logo/duality-logo.svg" alt="Duality Design and Tech Solutions">
+            </div>
+            <span class="panel-badge">Studio Stack</span>
+          </div>
+
+          <div class="bento-mini-grid">
+            <div class="mini-box">
+              <div class="spin-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <strong>Web Platforms</strong>
+              <span>Custom portals, e-commerce &amp; responsive company sites.</span>
+            </div>
+            <div class="mini-box">
+              <div class="spin-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+              </div>
+              <strong>POS &amp; Systems</strong>
+              <span>Sales, stock tracking, receipts &amp; business dashboards.</span>
+            </div>
+            <div class="mini-box">
+              <div class="spin-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <strong>APIs &amp; Mobile</strong>
+              <span>IoT data, WhatsApp flows &amp; mobile-first experiences.</span>
+            </div>
+            <div class="mini-box">
+              <div class="spin-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+              <strong>Graphic Design</strong>
+              <span>Campaign flyers, product ads &amp; print-ready branding.</span>
+            </div>
+          </div>
+
+          <a class="hero-live-bar" href="#work">
+            <div>
+              <strong>Explore Live Platforms &amp; Design Work</strong>
+              <span>Filter by E-Commerce, AgriTech, Corporate &amp; Graphics</span>
+            </div>
+            <span style="color:var(--accent);font-weight:700;">↓</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Services</span>
+          <h2>Focused digital &amp; creative execution.</h2>
+          <p>Hover any card to inspect what we deliver. Every solution is built for speed, clarity, and mobile usability.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-head">
+              <div class="spin-box">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+              </div>
+              <span class="service-num">01</span>
+            </div>
+            <h3>Websites &amp; Web Applications</h3>
+            <p>Responsive company websites, service showrooms, and full-stack web apps engineered to convert visitors into paying customers.</p>
+            <div class="tag-row"><span>E-Commerce</span><span>Portals</span><span>Landing Pages</span></div>
+            <a class="card-link wa-service" data-service="Websites and web applications" href="#">Request quote ↗</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-head">
+              <div class="spin-box">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </div>
+              <span class="service-num">02</span>
+            </div>
+            <h3>Business Management &amp; POS</h3>
+            <p>Custom point-of-sale, inventory tracking, customer accounts, and automated reporting tailored to your daily operations.</p>
+            <div class="tag-row"><span>POS</span><span>Stock Control</span><span>Dashboards</span></div>
+            <a class="card-link wa-service" data-service="Business management and POS systems" href="#">Request quote ↗</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-head">
+              <div class="spin-box">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              </div>
+              <span class="service-num">03</span>
+            </div>
+            <h3>Professional Graphic Design</h3>
+            <p>High-converting promotional flyers, social media product ads, logos, and print artwork built for clarity and brand recall.</p>
+            <div class="tag-row"><span>Promo Flyers</span><span>Product Ads</span><span>Branding</span></div>
+            <a class="card-link wa-service" data-service="Professional graphic design" href="#">Request quote ↗</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-head">
+              <div class="spin-box">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><circle cx="15" cy="14" r="2"/></svg>
+              </div>
+              <span class="service-num">04</span>
+            </div>
+            <h3>UI/UX Design</h3>
+            <p>User research, wireframes, interactive prototypes, and polished interface design that makes digital products simple, accessible, and engaging.</p>
+            <div class="tag-row"><span>Wireframes</span><span>Prototypes</span><span>Design Systems</span></div>
+            <a class="card-link wa-service" data-service="UI/UX design" href="#">Request quote ↗</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-head">
+              <div class="spin-box">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+              </div>
+              <span class="service-num">05</span>
+            </div>
+            <h3>Mobile Apps &amp; Integrations</h3>
+            <p>Mobile-first applications, IoT sensor dashboards, and WhatsApp/API integrations that connect your business tools seamlessly.</p>
+            <div class="tag-row"><span>Mobile UI</span><span>APIs</span><span>IoT &amp; Data</span></div>
+            <a class="card-link wa-service" data-service="Mobile apps and API integrations" href="#">Request quote ↗</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-head">
+              <div class="spin-box">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/></svg>
+              </div>
+              <span class="service-num">06</span>
+            </div>
+            <h3>Web Hosting &amp; Domains</h3>
+            <p>Domain registration, SSL certificates, business email setup, and fast managed hosting so your platform stays online 24/7.</p>
+            <div class="tag-row"><span>Domains</span><span>SSL</span><span>Deployment</span></div>
+            <a class="card-link wa-service" data-service="Web hosting and domain services" href="#">Request quote ↗</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-head">
+              <div class="spin-box">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <span class="service-num">07</span>
+            </div>
+            <h3>Full Launch Package</h3>
+            <p>Logo &amp; visual identity, promotional launch graphics, responsive website, domain setup, and WhatsApp lead capture in one bundle.</p>
+            <div class="tag-row"><span>Identity</span><span>Website</span><span>Launch Kit</span></div>
+            <a class="card-link wa-service" data-service="Full brand and website launch package" href="#">Request quote ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="work-bar reveal">
+          <div class="section-head">
+            <span class="eyebrow">Selected Work</span>
+            <h2>Showcased by category.</h2>
+            <p>Real systems, web platforms, and graphic design deliverables — click any preview to inspect full-size screens.</p>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="Filter work by category">
+            <button class="filter-btn active" data-filter="all" type="button">All Categories</button>
+            <button class="filter-btn" data-filter="web" type="button">Web &amp; Platforms</button>
+            <button class="filter-btn" data-filter="mobile" type="button">Mobile App Design</button>
+            <button class="filter-btn" data-filter="graphics" type="button">Graphic Design</button>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <!-- Category 1: E-Commerce & Service Platforms (Dark Mode First + 2s Pause Auto-Slideshow) -->
+          <article class="work-card span-2 reveal" data-category="web" data-gallery="ecommerce">
+            <div class="work-media" id="geekSlideshow" role="button" tabindex="0" aria-label="Inspect E-Commerce & Service Platform screenshots">
+              <div class="slide-stage">
+                <img class="slide-img active" src="assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 134155.png" alt="Dark mode printing and branding showroom">
+                <img class="slide-img" src="assets/projects/geek brandsscreen shots/Screenshot 2026-12-06 203051.png" alt="Light mode printing and branding showroom">
+                <img class="slide-img" src="assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221224.png" alt="Live production web portal">
+              </div>
+              <button class="slide-btn prev" type="button" aria-label="Previous slide">&#8249;</button>
+              <button class="slide-btn next" type="button" aria-label="Next slide">&#8250;</button>
+              <div class="slide-progress"><div class="slide-progress-bar animating" id="geekProgress"></div></div>
+              <div class="media-badges">
+                <span class="m-badge live">● Live Production App</span>
+                <span class="m-badge">5 Screens ↗</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-cat">E-Commerce &amp; Service Portals</div>
+                <h3>Printing &amp; Branding Ordering Platform</h3>
+                <p>
+                  Full-stack commercial web platform featuring a dark &amp; light mode showroom, instant quote &amp; estimate calculator, customer loyalty dashboard with UGX spend tracking, and direct WhatsApp ordering.
+                </p>
+                <div class="tag-row">
+                  <span>Dark &amp; Light Mode</span><span>Showroom UI</span><span>Client Dashboard</span><span>Mobile First</span>
+                </div>
+              </div>
+              <div class="work-actions">
+                <a class="btn btn-primary btn-sm btn-shimmer" href="https://geekbrandsug.com" target="_blank" rel="noopener">Open Live Platform ↗</a>
+                <button class="btn btn-outline btn-sm gallery-trigger" type="button" data-gallery="ecommerce">Inspect All Screens</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Category 2: AgriTech & IoT Platforms (Slow-Motion Constant Slide Loop + Side Arrows) -->
+          <article class="work-card span-2 reveal" data-category="web" data-gallery="agritech">
+            <div class="work-media" id="soilLoopCard" role="button" tabindex="0" aria-label="Inspect AgriTech IoT platform screenshots">
+              <div class="loop-viewport">
+                <div class="loop-track" id="soilTrack">
+                  <img src="assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222549.png" alt="AgriTech platform hero">
+                  <img src="assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222604.png" alt="Soil sensor diagnosis sliders">
+                  <img src="assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222620.png" alt="AI crop disease scan and marketplace">
+                  <img src="assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222712.png" alt="Farmer onboarding and USSD support">
+                  <img src="assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222549.png" alt="AgriTech platform hero">
+                  <img src="assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222604.png" alt="Soil sensor diagnosis sliders">
+                  <img src="assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222620.png" alt="AI crop disease scan and marketplace">
+                  <img src="assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222712.png" alt="Farmer onboarding and USSD support">
+                </div>
+              </div>
+              <button class="slide-btn prev" type="button" aria-label="Open previous AgriTech screen">&#8249;</button>
+              <button class="slide-btn next" type="button" aria-label="Open next AgriTech screen">&#8250;</button>
+              <div class="media-badges">
+                <span class="m-badge live">● Live Web App · Continuous Loop</span>
+                <span class="m-badge">4 Screens ↗</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-cat">AgriTech &amp; IoT Web Apps</div>
+                <h3>IoT Soil Sensor &amp; Crop Diagnosis System</h3>
+                <p>
+                  Agricultural web platform combining live soil sensor inputs (pH, moisture, humidity, alkalinity) for instant health reports with AI crop disease scanning, a produce marketplace, and officer consultations.
+                </p>
+                <div class="tag-row"><span>Sensor Diagnosis</span><span>AI Leaf Scan</span><span>Marketplace</span><span>SMS / USSD</span></div>
+              </div>
+              <div class="work-actions">
+                <a class="btn btn-primary btn-sm btn-shimmer" href="https://ettakaproject.netlify.app" target="_blank" rel="noopener">Open Live App ↗</a>
+                <button class="btn btn-outline btn-sm gallery-trigger" type="button" data-gallery="agritech">Inspect Screens</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Category 3: Corporate & Engineering Web (Full Photo + Targeted URL & Brand Blur) -->
+          <article class="work-card reveal" data-category="web" data-gallery="engineering">
+            <div class="work-media demo-media" id="engSlideshow" role="button" tabindex="0" aria-label="Inspect Corporate & Engineering web concept">
+              <div class="slide-stage">
+                <img class="slide-img active" src="assets/projects/engineering website/Screenshot 2026-12-07 222356.png" alt="Corporate structural and civil engineering website hero">
+                <img class="slide-img" src="assets/projects/engineering website/Screenshot 2026-12-07 222453.png" alt="Engineering website quote and contact section">
+              </div>
+              <div class="blur-patch blur-url" aria-hidden="true"></div>
+              <div class="blur-patch blur-brand" aria-hidden="true"></div>
+              <div class="blur-patch blur-email" id="engEmailBlur" aria-hidden="true"></div>
+              <button class="slide-btn prev" type="button" aria-label="Previous engineering screen">&#8249;</button>
+              <button class="slide-btn next" type="button" aria-label="Next engineering screen">&#8250;</button>
+              <div class="media-badges">
+                <span class="m-badge">Concept Demo · URL Blurred</span>
+                <span class="m-badge">2 Screens ↗</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-cat">Corporate &amp; Engineering Web</div>
+                <h3>Structural &amp; Civil Engineering Concept</h3>
+                <p>
+                  High-contrast editorial web concept designed for construction and engineering firms — featuring bold hero typography, capability breakdowns, and direct quote request flows.
+                </p>
+                <div class="tag-row"><span>Editorial UI</span><span>Quote Flow</span><span>Responsive Build</span></div>
+              </div>
+              <div class="work-actions">
+                <button class="btn btn-outline btn-sm gallery-trigger" type="button" data-gallery="engineering">Inspect Screens</button>
+                <a class="btn btn-primary btn-sm btn-shimmer wa-service" data-service="Corporate or engineering website" href="#">Build Similar ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Category 4: Mobile App Design (Beside Engineering on PC View) -->
+          <article class="work-card reveal" data-category="mobile" data-gallery="mobile">
+            <div class="phone-stage" id="mobileSlideshow">
+              <div class="phone-frame" role="button" tabindex="0" aria-label="Inspect Mobile App Design screens">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img class="active" src="assets/projects/tunda screens/WhatsApp Image 2026-12-08 at 12.44.jpeg" alt="Tunda mobile POS home dashboard">
+                  <img src="assets/projects/tunda screens/WhatsApp Image 2026-12-08 at 12.44.22 .jpeg" alt="Tunda mobile inventory and stock alerts">
+                  <img src="assets/projects/tunda screens/WhatsApp Image 2026-12-08 at 12.44.22 AM.jpeg" alt="Tunda mobile sales reports for Cash, Mobile Money and Credit">
+                  <img src="assets/projects/tunda screens/WhatsApp Image 2026-12-08 at 12.44.2.jpeg" alt="Tunda add product form with UGX pricing">
+                  <img src="assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221342.png" alt="Mobile client dashboard dark mode">
+                  <img src="assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221404.png" alt="Mobile service showroom dark mode">
+                  <img src="assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221437.png" alt="Mobile client dashboard light mode">
+                </div>
+              </div>
+              <button class="slide-btn prev" type="button" aria-label="Previous mobile screen">&#8249;</button>
+              <button class="slide-btn next" type="button" aria-label="Next mobile screen">&#8250;</button>
+              <div class="media-badges">
+                <span class="m-badge live">● Mobile App UI / UX</span>
+                <span class="m-badge">7 Screens ↗</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-cat">Mobile App Design &amp; POS</div>
+                <h3>POS, Inventory &amp; Client Mobile Apps</h3>
+                <p>
+                  Clean, thumb-friendly mobile apps built for real Ugandan workflows — from POS sales tracking, stock alerts, and Cash/Mobile Money/Credit reports to customer loyalty dashboards.
+                </p>
+                <div class="tag-row"><span>Mobile POS</span><span>Inventory &amp; Reports</span><span>Client UI/UX</span></div>
+              </div>
+              <div class="work-actions">
+                <button class="btn btn-outline btn-sm gallery-trigger" type="button" data-gallery="mobile">Inspect All 7 Screens</button>
+                <a class="btn btn-primary btn-sm btn-shimmer wa-service" data-service="Mobile app design and development" href="#">Build Mobile App ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Category 4: Graphic Design & Promotional Campaigns -->
+        <div class="graphics-panel reveal" data-category="graphics">
+          <div class="graphics-head">
+            <div>
+              <span class="eyebrow">Graphic Design &amp; Campaigns</span>
+              <h3>Commercial Product Flyers &amp; Social Media Ads</h3>
+              <p>Selected promotional artwork created for retail &amp; interior brands — structured around bold pricing badges, clean product cutouts, and clear contact hierarchy.</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-shimmer wa-service" data-service="Graphic design and promotional flyers" href="#">Order Design Work ↗</a>
+          </div>
+
+          <div class="poster-grid">
+            <button class="poster-tile" type="button" data-gallery="graphics" data-index="0" aria-label="Inspect Black November campaign flyer">
+              <img src="assets/projects/graphics design client/Happy House interiors.jpg" alt="Black November promotional chair flyer">
+              <span class="poster-label">Seasonal Campaign Poster</span>
+            </button>
+            <button class="poster-tile" type="button" data-gallery="graphics" data-index="1" aria-label="Inspect executive desk product flyer">
+              <img src="assets/projects/graphics design client/EXECUTIVE OFFICE RECEPTION DESK (1.8 METERS).jpg.jpeg" alt="Executive reception desk product flyer">
+              <span class="poster-label">Executive Product Flyer</span>
+            </button>
+            <button class="poster-tile" type="button" data-gallery="graphics" data-index="2" aria-label="Inspect dining table sale flyer">
+              <img src="assets/projects/graphics design client/STYLISH DINING TABLE.jpg.jpeg" alt="Dining table sale flyer">
+              <span class="poster-label">Retail Sale Promo</span>
+            </button>
+            <button class="poster-tile" type="button" data-gallery="graphics" data-index="3" aria-label="Inspect filing cabinet catalogue ad">
+              <img src="assets/projects/graphics design client/TWO DOOR FILING CABINET.jpg.jpeg" alt="Two door filing cabinet product ad">
+              <span class="poster-label">Catalogue Social Ad</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Process</span>
+          <h2>Clear steps from brief to launch.</h2>
+          <p>No bloated agency overhead — direct collaboration from concept to live deployment.</p>
+        </div>
+        <div class="process-grid">
+          <div class="step-card reveal"><div class="step-num">01</div><h3>Define Scope</h3><p>Share your business goal, target users, and required deliverables.</p></div>
+          <div class="step-card reveal"><div class="step-num">02</div><h3>Design &amp; Prototype</h3><p>We craft the visual layout, brand assets, and responsive structure.</p></div>
+          <div class="step-card reveal"><div class="step-num">03</div><h3>Build &amp; Test</h3><p>Clean code, mobile optimization, light/dark polish, and speed checks.</p></div>
+          <div class="step-card reveal"><div class="step-num">04</div><h3>Deploy &amp; Support</h3><p>Live domain launch, SSL setup, and ongoing technical support.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Start a Project</span>
+          <h2>Ready to build or upgrade?</h2>
+          <p class="hero-copy">Tell us what you need — a website, a custom business system, or graphic design — and send your brief directly via WhatsApp.</p>
+          <div class="contact-points">
+            <a class="c-point" href="mailto:dualityug@gmail.com">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>dualityug@gmail.com · Direct email enquiries</span>
+            </a>
+            <div class="c-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Direct WhatsApp consultation &amp; fast quotation</span>
+            </div>
+            <div class="c-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Kampala, Uganda · Serving local &amp; remote clients</span>
+            </div>
+            <div class="c-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Built for mobile responsiveness &amp; real business ROI</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card reveal" id="enquiryForm">
+          <h3 style="margin-bottom:16px">Project Brief</h3>
+          <div class="field">
+            <label for="name">Name / Business</label>
+            <input id="name" name="name" placeholder="Your name or company" required>
+          </div>
+          <div class="field">
+            <label for="service">Service Category</label>
+            <select id="service" name="service" required>
+              <option value="">Select a category</option>
+              <option>Websites &amp; web applications</option>
+              <option>Business management &amp; POS systems</option>
+              <option>Professional graphic design</option>
+              <option>UI/UX design</option>
+              <option>Mobile apps &amp; API integrations</option>
+              <option>Web hosting &amp; domain services</option>
+              <option>Full brand &amp; website launch package</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" placeholder="Briefly describe what you want to build or design..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-shimmer" type="submit">Send on WhatsApp ↗</button>
+            <button class="btn btn-outline" id="emailBtn" type="button">Send Email ↗</button>
+          </div>
+          <p class="form-note">Opens your pre-filled brief in WhatsApp or your email app for review before sending.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#home">
+            <span class="logo-badge"><img src="assets/logo/duality-icon.svg" alt="Duality UG" width="34" height="34"></span>
+            <span><span class="brand-title">DUALITY UG</span><span class="brand-sub">Design &amp; Tech Solutions</span></span>
+          </a>
+          <p class="footer-copy">Websites, business systems, mobile integrations, and graphic design engineered in Kampala, Uganda.</p>
+          <div class="socials">
+            <a class="social-link" data-social="facebook" href="#" aria-label="Facebook">f</a>
+            <a class="social-link" data-social="instagram" href="#" aria-label="Instagram">ig</a>
+            <a class="social-link" data-social="tiktok" href="#" aria-label="TikTok">tk</a>
+            <a class="email-link" href="mailto:dualityug@gmail.com" aria-label="Email Duality UG">@</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>&copy; <span id="year"></span> Duality UG. All rights reserved.</span>
+        <span>Design &amp; Tech Solutions</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="lb-box">
+      <div class="lb-head">
+        <div>
+          <span class="lb-title" id="lbTitle">Preview</span>
+          <span class="lb-count" id="lbCount"></span>
+        </div>
+        <button class="lb-close" id="lbClose" type="button" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="lb-stage" id="lbStage">
+        <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous image">&#8249;</button>
+        <img id="lbImg" src="" alt="">
+        <div class="blur-patch blur-url lb-redact" aria-hidden="true"></div>
+        <div class="blur-patch blur-brand lb-redact" aria-hidden="true"></div>
+        <button class="lb-nav next" id="lbNext" type="button" aria-label="Next image">&#8250;</button>
+      </div>
+      <div class="lb-foot">
+        <span id="lbDesc"></span>
+        <a class="btn btn-primary btn-sm btn-shimmer wa-link" href="#">Request Similar Work ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="wa-float wa-link" href="#" aria-label="Chat on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.49 15.13L2 22l5-1.5A9.95 9.95 0 1 0 12.04 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.6-.38.8-.38h.58c.18 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.3.32-.13.62.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.57.35.08.13.08.73-.17 1.43z"/></svg>
+  </a>
+
+  <script>
+    // ===================== DUALITY WEBSITE CONFIG =====================
+    const CONFIG = {
+      whatsappNumber: "256742319919", // Uganda format: 256 followed by number, no + or spaces
+      email: "dualityug@gmail.com",
+      facebook: "#",
+      instagram: "#",
+      tiktok: "#"
+    };
+    // ================================================================
+
+    // Micro-haptic feedback on supported mobile devices
+    const haptic = (ms = 10) => {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(ms);
+      }
+    };
+
+    // Theme management (Light / Dark)
+    const root = document.documentElement;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const savedTheme = localStorage.getItem("duality-theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("duality-theme", theme);
+      if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#09090b" : "#fafafa");
+    }
+    applyTheme(savedTheme);
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      haptic(12);
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Cursor spotlight on service cards
+    document.querySelectorAll(".service-card").forEach(card => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // WhatsApp & Social wiring
+    const cleanNumber = CONFIG.whatsappNumber.replace(/\D/g, "");
+    const makeWhatsApp = (msg) => `https://wa.me/${cleanNumber}?text=${encodeURIComponent(msg)}`;
+
+    document.querySelectorAll(".wa-link").forEach(el => {
+      el.href = makeWhatsApp("Hello Duality UG, I would like to discuss a project.");
+      el.target = "_blank";
+      el.rel = "noopener";
+      el.addEventListener("click", () => haptic(10));
+    });
+
+    document.querySelectorAll(".wa-service").forEach(el => {
+      el.href = makeWhatsApp(`Hello Duality UG, I need a quote for: ${el.dataset.service}.`);
+      el.target = "_blank";
+      el.rel = "noopener";
+      el.addEventListener("click", () => haptic(10));
+    });
+
+    document.querySelectorAll(".social-link").forEach(el => {
+      const url = CONFIG[el.dataset.social];
+      el.href = url || "#";
+      if (url && url !== "#") { el.target = "_blank"; el.rel = "noopener"; }
+    });
+
+    document.getElementById("enquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      haptic(15);
+      const name = document.getElementById("name").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+      const text = `Hello Duality UG, my name is ${name}.\nCategory: ${service}\nDetails: ${message || "Let's discuss scope and pricing."}`;
+      window.open(makeWhatsApp(text), "_blank", "noopener");
+    });
+
+    document.getElementById("emailBtn").addEventListener("click", () => {
+      haptic(15);
+      const name = document.getElementById("name").value.trim() || "Client";
+      const service = document.getElementById("service").value || "Project Enquiry";
+      const message = document.getElementById("message").value.trim() || "Let's discuss scope and pricing.";
+      const subject = `Project Brief: ${service} (${name})`;
+      const body = `Hello Duality UG,\n\nName / Business: ${name}\nCategory: ${service}\nDetails: ${message}\n`;
+      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // Mobile drawer
+    const drawer = document.getElementById("drawer");
+    const menuOpen = document.getElementById("menuOpen");
+    const closeDrawer = () => {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      menuOpen.setAttribute("aria-expanded", "false");
+    };
+    menuOpen.addEventListener("click", () => {
+      haptic(10);
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      menuOpen.setAttribute("aria-expanded", "true");
+    });
+    document.getElementById("menuClose").addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", (e) => {
+      if (e.target === drawer || e.target.closest("a")) closeDrawer();
+    });
+
+    // Category Filters
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const workItems = document.querySelectorAll("[data-category]");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic(8);
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        workItems.forEach(item => {
+          item.classList.toggle("is-hidden", filter !== "all" && item.dataset.category !== filter);
+        });
+      });
+    });
+
+    // Scroll-driven top logo spin (mobile & desktop)
+    let scrollTicking = false;
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        requestAnimationFrame(() => {
+          const rot = (window.scrollY * 0.32) % 360;
+          root.style.setProperty("--logo-rot", `${rot}deg`);
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    // Mobile & scroll-triggered spin for icon boxes when entering viewport
+    const spinObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-spun");
+          setTimeout(() => entry.target.classList.remove("is-spun"), 900);
+        }
+      });
+    }, { threshold: 0.45 });
+    document.querySelectorAll(".service-card, .mini-box").forEach(el => spinObs.observe(el));
+
+    // Inline Card Slideshow Helper (Side click buttons + optional 2s pause auto-play)
+    function initCardSlideshow(containerId, { auto = false, intervalMs = 2650, progressId = null, onSlide = null } = {}) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const slides = box.querySelectorAll(".slide-img, .phone-screen img");
+      if (!slides.length) return;
+      const progressEl = progressId ? document.getElementById(progressId) : null;
+      let idx = 0;
+      let timer = null;
+
+      function restartProgress() {
+        if (!progressEl) return;
+        progressEl.classList.remove("animating");
+        void progressEl.offsetWidth;
+        progressEl.classList.add("animating");
+      }
+
+      function show(nextIdx) {
+        slides[idx].classList.remove("active");
+        idx = (nextIdx + slides.length) % slides.length;
+        slides[idx].classList.add("active");
+        if (onSlide) onSlide(idx);
+        restartProgress();
+      }
+
+      function startAuto() {
+        if (!auto) return;
+        clearInterval(timer);
+        restartProgress();
+        timer = setInterval(() => show(idx + 1), intervalMs);
+      }
+
+      box.querySelector(".slide-btn.prev")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        haptic(8);
+        show(idx - 1);
+        startAuto();
+      });
+      box.querySelector(".slide-btn.next")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        haptic(8);
+        show(idx + 1);
+        startAuto();
+      });
+
+      if (auto) {
+        box.addEventListener("mouseenter", () => clearInterval(timer));
+        box.addEventListener("mouseleave", startAuto);
+        startAuto();
+      }
+    }
+
+    // Geek Brands: Dark mode first, smooth slide + 2s pause auto-slideshow
+    initCardSlideshow("geekSlideshow", { auto: true, intervalMs: 2650, progressId: "geekProgress" });
+
+    // Corporate & Engineering Demo: Side buttons + email blur toggle on slide 2
+    const engEmailBlur = document.getElementById("engEmailBlur");
+    initCardSlideshow("engSlideshow", {
+      auto: false,
+      onSlide: (i) => { if (engEmailBlur) engEmailBlur.style.display = i === 1 ? "block" : "none"; }
+    });
+
+    // Mobile App Design: Auto-sliding phone mockup + side buttons
+    initCardSlideshow("mobileSlideshow", { auto: true, intervalMs: 2800 });
+
+    // AgriTech Soil Sensor Card: Side arrows jump into lightbox cleanly
+    const soilCard = document.getElementById("soilLoopCard");
+    if (soilCard) {
+      let soilIdx = 0;
+      soilCard.querySelector(".slide-btn.prev")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        haptic(8);
+        soilIdx = (soilIdx + 3) % 4;
+        openLightbox("agritech", soilIdx);
+      });
+      soilCard.querySelector(".slide-btn.next")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        haptic(8);
+        soilIdx = (soilIdx + 1) % 4;
+        openLightbox("agritech", soilIdx);
+      });
+    }
+
+    // Category Galleries (No client names exposed on demo/graphics)
+    const GALLERIES = {
+      ecommerce: {
+        title: "E-Commerce & Service Portals",
+        redacted: false,
+        items: [
+          { src: "assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 134155.png", desc: "Dark Mode Showroom — Built-in theme switching for comfortable browsing." },
+          { src: "assets/projects/geek brandsscreen shots/Screenshot 2026-12-06 203051.png", desc: "Light Mode Showroom — Filterable printing & branding services with instant request cart." },
+          { src: "assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221224.png", desc: "Production Deployment — Authenticated customer session & live order flow." },
+          { src: "assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221342.png", desc: "Mobile Client Dashboard — Loyalty card, order count & spend tracking." },
+          { src: "assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221404.png", desc: "Mobile Showroom — Thumb-friendly category filters & turnaround times." }
+        ]
+      },
+      agritech: {
+        title: "AgriTech & IoT Web Applications",
+        redacted: false,
+        items: [
+          { src: "assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222549.png", desc: "Landing Experience — Built for smallholder farmers with clear metrics & call-to-action." },
+          { src: "assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222604.png", desc: "Soil Sensor Diagnosis — Interactive sliders for pH, moisture, humidity & alkalinity." },
+          { src: "assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222620.png", desc: "AI Disease Scan & Produce Marketplace — Connecting diagnosis directly to buyers." },
+          { src: "assets/projects/ettaka soil sesnor websit project/Screenshot 2026-12-07 222712.png", desc: "Farmer Onboarding — Fast registration with offline SMS/USSD fallback." }
+        ]
+      },
+      engineering: {
+        title: "Corporate & Engineering Web Concept (Demo)",
+        redacted: true,
+        items: [
+          { src: "assets/projects/engineering website/Screenshot 2026-12-07 222356.png", desc: "Hero Concept — Structural & civil engineering layout (URL & brand name blurred)." },
+          { src: "assets/projects/engineering website/Screenshot 2026-12-07 222453.png", desc: "Contact & Quote Flow — Direct project enquiry section (identity blurred)." }
+        ]
+      },
+      mobile: {
+        title: "Mobile App Design — POS, Inventory & Client UI",
+        redacted: false,
+        items: [
+          { src: "assets/projects/tunda screens/WhatsApp Image 2026-12-08 at 12.44.jpeg", desc: "Mobile POS Home — Daily sales summary, quick actions & debt tracking in UGX." },
+          { src: "assets/projects/tunda screens/WhatsApp Image 2026-12-08 at 12.44.22 .jpeg", desc: "Inventory Management — Live stock counts, low-stock alerts & instant product search." },
+          { src: "assets/projects/tunda screens/WhatsApp Image 2026-12-08 at 12.44.22 AM.jpeg", desc: "Business Reports — Cash, Mobile Money & Credit sales breakdown by date range." },
+          { src: "assets/projects/tunda screens/WhatsApp Image 2026-12-08 at 12.44.2.jpeg", desc: "Add Product Flow — Fast SKU entry with unit selector, UGX pricing & low-stock thresholds." },
+          { src: "assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221342.png", desc: "Client Portal Mobile (Dark) — Loyalty card, order stats & bottom navigation." },
+          { src: "assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221404.png", desc: "Service Showroom Mobile (Dark) — Swipeable category pills & turnaround badges." },
+          { src: "assets/projects/geek brandsscreen shots/Screenshot 2026-12-07 221437.png", desc: "Client Portal Mobile (Light) — Crisp light-theme mobile experience." }
+        ]
+      },
+      graphics: {
+        title: "Graphic Design & Promotional Campaigns",
+        redacted: false,
+        items: [
+          { src: "assets/projects/graphics design client/Happy House interiors.jpg", desc: "Seasonal Campaign Poster — High-contrast pricing badge & product cutout." },
+          { src: "assets/projects/graphics design client/EXECUTIVE OFFICE RECEPTION DESK (1.8 METERS).jpg.jpeg", desc: "Executive Product Flyer — Clean architectural framing & contact bar." },
+          { src: "assets/projects/graphics design client/STYLISH DINING TABLE.jpg.jpeg", desc: "Retail Sale Promo — Social-ready composition with clear UGX pricing." },
+          { src: "assets/projects/graphics design client/TWO DOOR FILING CABINET.jpg.jpeg", desc: "Catalogue Social Ad — Consistent visual system across product lines." }
+        ]
+      }
+    };
+
+    const lightbox = document.getElementById("lightbox");
+    const lbStage = document.getElementById("lbStage");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbCount = document.getElementById("lbCount");
+    const lbImg = document.getElementById("lbImg");
+    const lbDesc = document.getElementById("lbDesc");
+    let currentItems = [];
+    let currentIndex = 0;
+
+    function renderLightbox() {
+      const item = currentItems[currentIndex];
+      if (!item) return;
+      lbImg.src = item.src;
+      lbImg.alt = item.desc;
+      lbDesc.textContent = item.desc;
+      lbCount.textContent = `(${currentIndex + 1} / ${currentItems.length})`;
+    }
+
+    function openLightbox(key, index = 0) {
+      const g = GALLERIES[key];
+      if (!g) return;
+      haptic(10);
+      currentItems = g.items;
+      currentIndex = index;
+      lbTitle.textContent = g.title;
+      lbStage.classList.toggle("is-redacted", Boolean(g.redacted));
+      renderLightbox();
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".work-media, .phone-frame").forEach(el => {
+      const key = el.closest("[data-gallery]").dataset.gallery;
+      el.addEventListener("click", () => openLightbox(key, 0));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(key, 0); }
+      });
+    });
+
+    document.querySelectorAll(".gallery-trigger, .poster-tile").forEach(btn => {
+      btn.addEventListener("click", () => openLightbox(btn.dataset.gallery, Number(btn.dataset.index || 0)));
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => {
+      haptic(8);
+      currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length;
+      renderLightbox();
+    });
+    document.getElementById("lbNext").addEventListener("click", () => {
+      haptic(8);
+      currentIndex = (currentIndex + 1) % currentItems.length;
+      renderLightbox();
+    });
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeDrawer(); closeLightbox(); }
+      if (lightbox.classList.contains("open")) {
+        if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+        if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+      }
+    });
+
+    // Scroll reveal & Active nav sync
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+    const navLinks = document.querySelectorAll(".navlinks a");
+    const sectionObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: "-40% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach(sec => sectionObs.observe(sec));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
